@@ -20,6 +20,7 @@
 	<licenses>
 		<license/>
 	</licenses>
+
 	<!-- Developer Information -->
 	<developers>
 		<developer>
@@ -35,9 +36,9 @@
 
 	<!-- Source Code Management (Optional but good practice) -->
 	<scm>
-		<connection>scm:git:https://github.com/gyarsilalsolanki011/banking-app.git</connection>
-		<developerConnection>scm:git:ssh://git@github.com:gyarsilalsolanki011/banking-app.git</developerConnection>
-		<url>https://github.com/gyarsilalsolanki011/banking-app</url>
+		<connection>scm:git:https://github.com/gyarsilalsolanki011/tomato-live.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com:gyarsilalsolanki011/tomato-live.git</developerConnection>
+		<url>https://github.com/gyarsilalsolanki011/tomato-live</url>
 		<tag>HEAD</tag>
 	</scm>
 
