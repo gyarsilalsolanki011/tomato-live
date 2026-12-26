@@ -1,3 +1,4 @@
 spring:
-  application:
-    name: tomato-live
+  profiles:
+    active:
+      - dev
