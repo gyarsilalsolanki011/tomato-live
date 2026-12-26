@@ -29,7 +29,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/v3/api-docs/**",
                                 "/swagger-ui.html",
-                                "/heath-check"
+                                "/health-check"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
