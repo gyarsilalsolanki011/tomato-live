@@ -1,0 +1,38 @@
+services:
+  mysql-tomato:
+    image: mysql:8.0
+    container_name: mysql-tomato
+    restart: always
+    env_file: .env
+    ports:
+      - "${HOST_MYSQL_PORT:-3307}:3306"
+    volumes:
+      - ${MYSQL_DATA_PATH}:/var/lib/mysql  # ✅ Use path from .env
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro  # ✅ Auto-run init script
+    networks:
+      - tomato-network
+
+  tomato-live-app:
+    image: gyarsilalsolanki011/tomato-live-app:latest
+    container_name: tomato-live-app
+    env_file: .env
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      DATABASE_USERNAME: ${DATABASE_USERNAME}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+      JWT_EXPIRATION_TIME: ${JWT_EXPIRATION_TIME}
+    depends_on:
+      - mysql-tomato
+    networks:
+      - tomato-network
+    restart: unless-stopped
+
+volumes:
+  tomato-live-backend-data:
+
+networks:
+  tomato-network:
+    driver: bridge

@@ -1,6 +1,38 @@
+# Build Artifacts
+/target/
+/build/
+/out/
+
+# Maven / Gradle
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+.mvn/wrapper/
+.mvn/timing.properties
+.mvn/extensions.xml
+.mvn/.gradle/
+.gradle/
+
+# IDE & Editor
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yaml
+docker/.env
+.env.local
+.env.*.local
+application-dev.yaml
+
 HELP.md
 target/
-.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -15,8 +47,6 @@ target/
 
 ### IntelliJ IDEA ###
 .idea
-*.iws
-*.iml
 *.ipr
 
 ### NetBeans ###
@@ -29,5 +59,4 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+
