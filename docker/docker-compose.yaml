@@ -13,8 +13,8 @@ services:
       - tomato-network
 
   tomato-live-app:
-    image: gyarsilalsolanki011/tomato-live-app:1.0.0
-    container_name: tomato-live-backend
+    image: gyarsilalsolanki011/tomato-live-app:latest
+    container_name: tomato-live-app
     env_file: .env
     ports:
       - "8080:8080"
