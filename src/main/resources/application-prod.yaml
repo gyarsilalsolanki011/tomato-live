@@ -1,6 +1,8 @@
 spring:
   application:
     name: tomato-live
+
+  #Database Configuration
   datasource:
     url: ${DATABASE_URL}
     username: ${DATABASE_USERNAME}
@@ -9,6 +11,7 @@ spring:
     hibernate:
       ddl-auto: update
 
+#Jwt Configuration
 jwt:
   secret:
     key: ${JWT_SECRET_KEY}
