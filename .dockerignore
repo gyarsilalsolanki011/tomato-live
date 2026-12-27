@@ -14,7 +14,7 @@ logs/
 
 
 # Ignore Secrets & Env Files
-docker/.env
+.env
 !application-prod.yml
 !wait-for.sh
 application-*.yml
