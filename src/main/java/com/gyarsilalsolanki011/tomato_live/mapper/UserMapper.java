@@ -3,6 +3,8 @@ package com.gyarsilalsolanki011.tomato_live.mapper;
 import com.gyarsilalsolanki011.tomato_live.model.dto.response.UserResponse;
 import com.gyarsilalsolanki011.tomato_live.model.entity.User;
 
+import java.util.List;
+
 public class UserMapper {
 
     private UserMapper() {
@@ -23,6 +25,13 @@ public class UserMapper {
                 user.isEnabled(),
                 user.getCreatedAt()
         );
+    }
+
+    public static List<UserResponse> toResponseList(List<User> users) {
+
+        return users.stream()
+                .map(UserMapper::toResponse)
+                .toList();
     }
 
 }
