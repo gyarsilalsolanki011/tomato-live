@@ -98,19 +98,25 @@ public class AuthServiceImpl implements AuthService {
                 .toLowerCase(Locale.ROOT);
 
         // Authenticate user using Spring Security
-        Authentication authentication =
-                authenticationManager.authenticate(
-                        new UsernamePasswordAuthenticationToken(
-                                email,
-                                request.password()
-                        )
-                );
+        Authentication authentication;
+        try {
+            authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(
+                            email,
+                            request.password()
+                    )
+            );
+        } catch (Exception ex) {
+            throw new BadRequestException(
+                    "Invalid email or password"
+            );
+        }
 
         // Retrieve authenticated user
         User user = userRepository.findByEmail(email)
                 .orElseThrow(() ->
                         new BadRequestException(
-                                "Invalid email or password"
+                                "UnAuthorised email or password"
                         )
                 );
 
