@@ -11,3 +11,6 @@ logging:
   level:
     org:
       springdoc: DEBUG
+      hibernate:
+        sql: DEBUG
+        orm.jdbc.bind: TRACE

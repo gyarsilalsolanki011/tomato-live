@@ -43,12 +43,12 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
 
     // Lock order during dispatch or state transition
 
-    @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("""
-        SELECT o
-        FROM Order o
-        WHERE o.id = :orderId
-    """)
+    @Query(value = """
+    SELECT *
+    FROM orders
+    WHERE id = :orderId
+    FOR UPDATE
+    """, nativeQuery = true)
     Optional<Order> findByIdForUpdate(
             @Param("orderId") Long orderId
     );
