@@ -4,7 +4,7 @@ import com.gyarsilalsolanki011.tomato_live.model.entity.DispatchOffer;
 
 import java.util.List;
 
-public interface DispatchService {
+public interface DispatchOfferService {
 
     void dispatchOrder(Long orderId);
 
