@@ -79,6 +79,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             SecurityContextHolder.clearContext();
         }
 
+        assert filterChain != null;
         filterChain.doFilter(request, response);
     }
 }

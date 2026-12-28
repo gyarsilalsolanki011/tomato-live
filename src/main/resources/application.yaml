@@ -6,3 +6,8 @@ spring:
   profiles:
     active:
       - prod
+
+logging:
+  level:
+    org:
+      springdoc: DEBUG

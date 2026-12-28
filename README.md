@@ -4,7 +4,8 @@ A real-time food delivery backend application built using **Java, Spring Boot, M
 
 The system is designed to efficiently manage high-volume food delivery operations while ensuring reliable order assignment, rider capacity management, and concurrent request handling.
 
-[![TomatoLive](https://img.shields.io/badge/Visit%20My-Portfolio-blue?style=for-the-badge&logo=google-chrome)](https://tomatolive-0kz3.onrender.com)
+[![Visit Tomato Live](https://img.shields.io/badge/Visit-TomatoLive-E23744?style=for-the-badge&logo=tomato&logoColor=white)](https://tomatolive-0kz3.onrender.com)
+
 
 ## ✨ Features
 
