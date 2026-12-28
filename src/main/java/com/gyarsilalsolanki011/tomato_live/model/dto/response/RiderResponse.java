@@ -12,6 +12,8 @@ public record RiderResponse(
 
         String name,
 
+        String email,
+
         VehicleType vehicleType,
 
         Integer capacity,
@@ -19,6 +21,8 @@ public record RiderResponse(
         Integer activeOrders,
 
         boolean available,
+
+        Integer remainingCapacity,
 
         Instant lastSeenAt
 
