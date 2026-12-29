@@ -17,12 +17,6 @@ public class AuthController {
 
     private final AuthService authService;
 
-    // health check
-    @GetMapping("/health-check")
-    public ResponseEntity<String> healthCheck(){
-        return ResponseEntity.ok("I am Healthy");
-    }
-
     // Register User
     @PostMapping("/register")
     public ResponseEntity<AuthResponse> register(
