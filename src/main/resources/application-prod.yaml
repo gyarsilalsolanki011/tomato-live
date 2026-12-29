@@ -25,9 +25,9 @@ spring:
 # SpringDoc Configuration
 springdoc:
   api-docs:
-    enabled: true
+    enabled: false
   swagger-ui:
-    enabled: true
+    enabled: false
 
 #Jwt Configuration
 jwt:
