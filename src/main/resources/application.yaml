@@ -9,8 +9,5 @@ spring:
 
 logging:
   level:
-    org:
-      springdoc: DEBUG
-      hibernate:
-        sql: DEBUG
-        orm.jdbc.bind: TRACE
+    org.hibernate.orm.jdbc.bind: WARN
+    org.hibernate.SQL: WARN
