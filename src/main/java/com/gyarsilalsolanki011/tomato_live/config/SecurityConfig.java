@@ -53,6 +53,12 @@ public class SecurityConfig {
                                 "/webjars/**"
                         ).permitAll()
 
+                        // Actuator endpoints
+                        .requestMatchers(
+                                "/actuator/health",
+                                "/actuator/health/**"
+                        ).permitAll()
+
                         // Public authentication endpoints
                         .requestMatchers("/api/auth/**").permitAll()
 
