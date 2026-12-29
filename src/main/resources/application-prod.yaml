@@ -21,6 +21,7 @@ spring:
       url: ${REDIS_URL}
       timeout: 60000ms
 
+# SpringDoc Configuration
 springdoc:
   api-docs:
     enabled: false
