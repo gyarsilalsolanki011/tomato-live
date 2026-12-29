@@ -34,7 +34,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        // Check whether Bearer token exists
+        // No JWT token: continue without authentication.
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
@@ -46,40 +46,36 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
             String username = jwtHelper.extractUsername(jwtToken);
 
-            // Authenticate only if no authentication exists
             if (username != null &&
                     SecurityContextHolder.getContext().getAuthentication() == null) {
 
                 UserDetails userDetails =
                         userDetailsService.loadUserByUsername(username);
 
-                // Validate JWT
                 if (jwtHelper.validateToken(jwtToken, userDetails)) {
 
-                    UsernamePasswordAuthenticationToken authToken =
+                    UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
                                     userDetails,
                                     null,
                                     userDetails.getAuthorities()
                             );
 
-                    authToken.setDetails(
+                    authentication.setDetails(
                             new WebAuthenticationDetailsSource()
                                     .buildDetails(request)
                     );
 
                     SecurityContextHolder.getContext()
-                            .setAuthentication(authToken);
+                            .setAuthentication(authentication);
                 }
             }
 
         } catch (Exception exception) {
 
-            // Invalid token: do not authenticate the request
             SecurityContextHolder.clearContext();
         }
 
-        assert filterChain != null;
         filterChain.doFilter(request, response);
     }
 }
