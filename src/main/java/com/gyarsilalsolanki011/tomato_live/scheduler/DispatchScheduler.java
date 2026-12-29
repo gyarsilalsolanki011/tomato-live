@@ -1,4 +1,4 @@
-package com.gyarsilalsolanki011.tomato_live.config;
+package com.gyarsilalsolanki011.tomato_live.scheduler;
 
 import com.gyarsilalsolanki011.tomato_live.service.DispatchOfferService;
 
