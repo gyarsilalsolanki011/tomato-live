@@ -150,8 +150,8 @@ Base Path: `/api/payments`
 
 Interactive API documentation is available through Swagger UI.
 
-- Swagger UI: `[/swagger-ui/index.html](https://tomatolive-0kz3.onrender.com/swagger-ui/index.html)`
-- OpenAPI Specification: `[/v3/api-docs](https://tomatolive-0kz3.onrender.com/v3/api-docs)`
+- Swagger UI: [`/swagger-ui/index.html'](https://tomatolive-0kz3.onrender.com/swagger-ui/index.html)
+- OpenAPI Specification: [`/v3/api-docs'](https://tomatolive-0kz3.onrender.com/v3/api-docs)
 
 <br>
 
