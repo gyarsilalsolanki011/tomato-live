@@ -50,7 +50,7 @@ jobs:
           push: true
           tags: |
             gyarsilalsolanki011/tomato-live-app:latest
-            gyarsilalsolanki011/tomato-live-app:1.0.${{ github.run_number }}
+            gyarsilalsolanki011/tomato-live-app:1.1.${{ github.run_number }}
 
 
   deploy-on-render:
