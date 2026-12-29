@@ -11,6 +11,7 @@ spring:
 
   #JPA Configuration
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: update
     database-platform: org.hibernate.dialect.MySQLDialect
@@ -20,6 +21,15 @@ spring:
     redis:
       url: ${REDIS_URL}
       timeout: 60000ms
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
 
 #Jwt Configuration
 jwt:
@@ -32,3 +42,10 @@ jwt:
 rider:
   location:
     online-timeout-seconds: 60
+
+# Render Keep-Alive Configuration
+render:
+  keep-alive:
+    url: ${RENDER_SERVICE_URL}
+    interval-ms: 600000
+    initial-delay-ms: 60000

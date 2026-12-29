@@ -1,10 +1,10 @@
-# 🍅 Tomato Live – Order Dispatch & Live Tracking Backend
+## 🍅 Tomato Live – Order Dispatch & Live Tracking Backend
 
 A real-time food delivery backend application built using **Java, Spring Boot, MySQL, and Redis**. The application provides intelligent order dispatching, automatic rider assignment, real-time location tracking, ETA calculation, and secure payment webhook processing.
 
 The system is designed to efficiently manage high-volume food delivery operations while ensuring reliable order assignment, rider capacity management, and concurrent request handling.
 
-[![Visit Tomato Live](https://img.shields.io/badge/Visit-TomatoLive-E23744?style=for-the-badge&logo=tomato&logoColor=white)](https://tomatolive-0kz3.onrender.com)
+[![Visit Tomato Live](https://img.shields.io/badge/Visit-TomatoLive-E23744?style=for-the-badge&logo=tomato&logoColor=white)](https://tomatolive-0kz3.onrender.com/swagger-ui/index.html)
 
 <br>
 
@@ -70,47 +70,88 @@ The application follows a **Modular Monolithic Architecture**, separating busine
 ```
 <br>
 
-<a name="api-endpoints"></a>
-## 🔗 API Endpoints
+<a name="api-doc"></a>
+## 🔗 API Documentation
 
-### 🌍 Authentication Collection
+### 🔐 Authentication APIs
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new user. |
-| POST | `/api/auth/login` | Authenticate and retrieve JWT token. |
-
-### 🛒 Order Collection
+Base Path: `/api/auth`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/orders` | Create a new customer order. |
-| GET | `/api/orders/{id}` | Retrieve order details by ID. |
-| POST | `/api/orders/{id}/status` | Update order status. |
-| GET | `/api/orders/{id}/track` | Subscribe to real-time order tracking using SSE. |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate and generate JWT |
 
-### 🚴 Rider Collection
+### 👤 User APIs
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/riders/{id}/location` | Update rider's current location. |
-| GET | `/api/riders/{id}/offers` | Retrieve available delivery offers. |
-| POST | `/api/riders/{id}/offers/{offerId}/accept` | Accept a delivery offer. |
-
-### ⚡ Dispatch Collection
+Base Path: `/api/users`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/orders/{id}/dispatch` | Trigger order dispatch, if exposed separately. |
-| GET | `/api/dispatch/offers/{id}` | Retrieve dispatch offer details, if exposed separately. |
+| GET | `/api/users/me` | Retrieve authenticated user |
+| GET | `/api/users/{userId}` | Retrieve user details |
+| PUT | `/api/users/me` | Update user profile |
+| DELETE | `/api/users/me` | Delete user account |
 
-### 💳 Payment Collection
+### 🛒 Order APIs
+
+Base Path: `/api/orders`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/payments/webhook` | Receive and verify payment provider webhooks. |
+| POST | `/api/orders` | Create a new order |
+| GET | `/api/orders` | Retrieve customer orders |
+| GET | `/api/orders/{orderId}` | Retrieve order details |
+| PATCH | `/api/orders/{orderId}/status` | Update order status |
+| POST | `/api/orders/{orderId}/cancel` | Cancel an order |
 
-**Note:** Dispatch-specific endpoints are optional additions. The primary dispatch workflow can be triggered automatically when an order transitions to READY. Adjust endpoint paths according to the final controller implementation.
+### 🚴 Rider APIs
+
+Base Path: `/api/riders`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/riders/register` | Register a rider |
+| GET | `/api/riders/{riderId}` | Retrieve rider details |
+| PATCH | `/api/riders/{riderId}/availability` | Update rider availability |
+| GET | `/api/riders/{riderId}/orders` | Retrieve assigned orders |
+| PUT | `/api/riders/{riderId}/location` | Update rider location |
+| GET | `/api/riders/{riderId}/location` | Retrieve rider location |
+
+### ⚡ Dispatch Offer APIs
+
+Base Path: `/api/dispatch/offers`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/dispatch/offers/{offerId}` | Retrieve offer details |
+| GET | `/api/dispatch/offers/rider/{riderId}` | Retrieve pending rider offers |
+| POST | `/api/dispatch/offers/{offerId}/accept` | Accept delivery offer |
+| POST | `/api/dispatch/offers/{offerId}/reject` | Reject delivery offer |
+
+### 📡 Real-Time Tracking APIs
+
+Base Path: `/api/tracking`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tracking/orders/{orderId}` | Retrieve current tracking information |
+| GET | `/api/tracking/orders/{orderId}/stream` | Subscribe to live tracking updates using SSE |
+
+### 💳 Payment Webhook APIs
+
+Base Path: `/api/payments`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/payments/webhook` | Process and verify payment provider webhooks |
+
+### 📄 API Documentation Interface
+
+Interactive API documentation is available through Swagger UI.
+
+- Swagger UI: [`/swagger-ui/index.html'](https://tomatolive-0kz3.onrender.com/swagger-ui/index.html)
+- OpenAPI Specification: [`/v3/api-docs'](https://tomatolive-0kz3.onrender.com/v3/api-docs)
 
 <br>
 
@@ -236,6 +277,42 @@ The tracking endpoint provides real-time updates containing:
 | API Testing | Postman                         |
 
 <br>
+<a name="project-structure"></a>
+## 📂 Project Structure
+
+```text
+tomato-live/
+│
+├── .github/
+├── .idea/
+├── .mvn/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/gyarsilalsolanki011/tomato_live/
+│   │   │       ├── config/
+│   │   │       ├── controller/
+│   │   │       ├── exception/
+│   │   │       ├── jwt/
+│   │   │       ├── mapper/
+│   │   │       ├── model/
+│   │   │       │   ├── dto/
+│   │   │       │   ├── entity/
+│   │   │       │   └── enums/
+│   │   │       ├── repository/
+│   │   │       ├── scheduler/
+│   │   │       ├── service/
+│   │   │       │   └── impl/
+│   │   │       ├── utils/
+│   │   │       └── TomatoLiveApplication.java
+│   │   └── resources/
+├── Dockerfile
+├── docker-compose.yml
+├── pom.xml
+├── .env
+├── .gitignore
+└── README.md
+```
 
 <a name="installation-setup"></a>
 ## 📌 Installation & Setup
@@ -248,58 +325,47 @@ git clone https://github.com/your-username/tomato-live-backend.git
 cd tomato-live-backend
 ```
 
-### 2️⃣ Configure PostgreSQL
+### 2️⃣ Configure MySQL
 
-Create a PostgreSQL database:
+Create the application database:
 
 ```sql
-CREATE DATABASE tomato_live_db;
+CREATE DATABASE tomato_live;
 ```
-
-Update your `application.properties`:
-
-```properties
-spring.application.name=tomato-live-backend
-
-spring.datasource.url=jdbc:postgresql://localhost:5432/tomato_live_db
-spring.datasource.username=postgres
-spring.datasource.password=your_password
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-
-spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
-```
+Make sure your MySQL server is running.
 
 ### 3️⃣ Configure Redis
 
-Make sure Redis is running locally.
+Make sure Redis is running locally or configure a hosted Redis instance.
+For local Redis:
 
-```properties
-spring.data.redis.host=localhost
-spring.data.redis.port=6379
+```text
+redis://localhost:6379
 ```
+For hosted Redis, use the connection URL provided by your Redis hosting provider.
 
 ### 4️⃣ Configure Environment Variables
 
 Create a `.env` file or configure the following environment variables:
 
 ```env
-# Database Configuration
-DATABASE_URL=jdbc:postgresql://localhost:5432/tomato_live_db
-DATABASE_USERNAME=postgres
-DATABASE_PASSWORD=your_password
+# Application Profile
+SPRING_PROFILES_ACTIVE=prod
+
+# Database Configuration (MySQL)
+DATABASE_URL=jdbc:mysql://localhost:3306/tomato_live
+DATABASE_USERNAME=root
+DATABASE_PASSWORD=your_database_password
 
 # Redis Configuration
-REDIS_HOST=localhost
-REDIS_PORT=6379
+REDIS_URL=redis://localhost:6379
 
 # JWT Configuration
-JWT_SECRET_KEY=your_secure_jwt_secret
+JWT_SECRET_KEY=your_secure_jwt_secret_key
 JWT_EXPIRATION_TIME=86400000
 
-# Payment Webhook Configuration
-PAYMENT_WEBHOOK_SECRET=your_webhook_secret
+# Render Keep-Alive Configuration
+RENDER_SERVICE_URL=https://your-service.onrender.com
 ```
 
 Never commit actual credentials, JWT secrets, or webhook secrets to GitHub.
@@ -321,7 +387,7 @@ mvn spring-boot:run
 Alternatively:
 
 ```bash
-java -jar target/tomato-live-backend-0.0.1-SNAPSHOT.jar
+java -jar target/tomato-live-app.jar
 ```
 
 ### 6️⃣ Access the Application
@@ -332,47 +398,7 @@ Once the application starts:
 - **Swagger UI:** `http://localhost:8080/swagger-ui/index.html`
 - **OpenAPI JSON:** `http://localhost:8080/v3/api-docs`
 
----
 
-## 🐳 Running the Application with Docker
-
-You can run the application and its dependencies using Docker Compose.
-
-### Start Containers
-
-```bash
-docker compose up -d --build
-```
-
-### Check Running Containers
-
-```bash
-docker compose ps
-```
-
-### View Application Logs
-
-```bash
-docker compose logs -f
-```
-
-### Stop Containers
-
-```bash
-docker compose down
-```
-
-### Remove Containers and Volumes
-
-```bash
-docker compose down -v
-```
-
-**Note:** Configure your database credentials, Redis settings, JWT secret, and payment webhook secret through environment variables before starting the containers.
-
-<br>
-
-<a name="testing"></a>
 ## 🧪 Testing
 
 The project uses JUnit 5 and Mockito for unit and integration testing.
@@ -432,51 +458,12 @@ The application can be deployed using platforms such as:
 Required deployment services:
 
 1. Spring Boot application.
-2. PostgreSQL database.
+2. MySQL database.
 3. Redis instance.
 
 Configure all environment variables and verify that the application is accessible before submitting the project.
 
 <br>
-
-<a name="project-structure"></a>
-## 📂 Project Structure
-
-```text
-tomato-live-backend/
-│
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   └── com/tomatolive/
-│   │   │       ├── config/
-│   │   │       ├── controller/
-│   │   │       ├── service/
-│   │   │       ├── repository/
-│   │   │       ├── entity/
-│   │   │       ├── dto/
-│   │   │       ├── exception/
-│   │   │       ├── security/
-│   │   │       ├── dispatch/
-│   │   │       ├── tracking/
-│   │   │       └── util/
-│   │   │
-│   │   └── resources/
-│   │       └── application.properties
-│   │
-│   └── test/
-│       └── java/
-│
-├── docker/
-├── docker-compose.yml
-├── Dockerfile
-├── pom.xml
-├── .env.example
-├── .gitignore
-└── README.md
-```
-
----
 
 ## 🤝 Contributing
 
