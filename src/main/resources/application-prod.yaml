@@ -15,9 +15,20 @@ spring:
       ddl-auto: update
     database-platform: org.hibernate.dialect.MySQLDialect
 
+  # Redis Configuration
+  data:
+    redis:
+      url: ${REDIS_URL}
+      timeout: 60000ms
+
 #Jwt Configuration
 jwt:
   secret:
     key: ${JWT_SECRET_KEY}
   expiration:
     time: ${JWT_EXPIRATION_TIME}
+
+# Rider Location Configuration
+rider:
+  location:
+    online-timeout-seconds: 60

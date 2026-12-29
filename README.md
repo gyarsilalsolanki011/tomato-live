@@ -6,7 +6,9 @@ The system is designed to efficiently manage high-volume food delivery operation
 
 [![Visit Tomato Live](https://img.shields.io/badge/Visit-TomatoLive-E23744?style=for-the-badge&logo=tomato&logoColor=white)](https://tomatolive-0kz3.onrender.com)
 
+<br>
 
+<a name="features"></a>
 ## ✨ Features
 
 - 👤 **User Management** – Manage customers, restaurant owners, riders, and administrators with role-based access control.
@@ -25,8 +27,9 @@ The system is designed to efficiently manage high-volume food delivery operation
 - 📄 **API Documentation** – Interactive Swagger/OpenAPI documentation.
 - 🐳 **Docker Support** – Containerized application for simplified deployment.
 
----
+<br>
 
+<a name="system-architecture"></a>
 ## 🏗️ System Architecture
 
 The application follows a **Modular Monolithic Architecture**, separating business logic into independent modules.
@@ -53,7 +56,7 @@ The application follows a **Modular Monolithic Architecture**, separating busine
                             |
                  +----------+----------+
                  |                     |
-             PostgreSQL              Redis
+                MySQL                Redis
                  |                     |
           Persistent Data       Rider Locations
                                  Geospatial Search
@@ -65,7 +68,9 @@ The application follows a **Modular Monolithic Architecture**, separating busine
                  |
            SSE Live Tracking
 ```
+<br>
 
+<a name="api-endpoints"></a>
 ## 🔗 API Endpoints
 
 ### 🌍 Authentication Collection
@@ -107,8 +112,9 @@ The application follows a **Modular Monolithic Architecture**, separating busine
 
 **Note:** Dispatch-specific endpoints are optional additions. The primary dispatch workflow can be triggered automatically when an order transitions to READY. Adjust endpoint paths according to the final controller implementation.
 
----
+<br>
 
+<a name="order-dispatch-workflow"></a>
 ## 🔄 Order Dispatch Workflow
 
 The dispatch engine is the core component of this application.
@@ -166,8 +172,9 @@ When a restaurant marks an order as READY, the backend initiates an asynchronous
 - Try the next eligible rider when an offer is rejected or expires.
 - Consider riders offline if they haven't updated their location for 60 seconds.
 
----
+<br>
 
+<a name="real-time-tracking"></a>
 ## 📍 Real-Time Tracking
 
 The application uses Redis for efficient rider location management and Server-Sent Events (SSE) for live customer updates.
@@ -207,28 +214,30 @@ The tracking endpoint provides real-time updates containing:
 - Estimated delivery time.
 - Delivery progress.
 
----
+<br>
 
+<a name="teck-stack"></a>
 ## 🛠️ Tech Stack
 
-| Category | Technologies |
-|---|---|
-| Backend | Java 21, Spring Boot |
-| Security | Spring Security, JWT |
-| Database | PostgreSQL |
-| ORM | Spring Data JPA, Hibernate |
-| Caching | Redis |
-| Geospatial Search | Redis GEO |
+| Category | Technologies                    |
+|---|---------------------------------|
+| Backend | Java 21, Spring Boot            |
+| Security | Spring Security, JWT            |
+| Database | MySQL                           |
+| ORM | Spring Data JPA, Hibernate      |
+| Caching | Redis                           |
+| Geospatial Search | Redis GEO                       |
 | Background Processing | Spring Events, Async Processing |
-| Real-Time Communication | Server-Sent Events (SSE) |
-| API Documentation | Swagger, OpenAPI |
-| Testing | JUnit 5, Mockito |
-| Build Tool | Maven |
-| Containerization | Docker, Docker Compose |
-| API Testing | Postman |
+| Real-Time Communication | Server-Sent Events (SSE)        |
+| API Documentation | Swagger, OpenAPI                |
+| Testing | JUnit 5, Mockito                |
+| Build Tool | Maven                           |
+| Containerization | Docker, Docker Compose          |
+| API Testing | Postman                         |
 
----
+<br>
 
+<a name="installation-setup"></a>
 ## 📌 Installation & Setup
 
 ### 1️⃣ Clone the Repository
@@ -361,8 +370,9 @@ docker compose down -v
 
 **Note:** Configure your database credentials, Redis settings, JWT secret, and payment webhook secret through environment variables before starting the containers.
 
----
+<br>
 
+<a name="testing"></a>
 ## 🧪 Testing
 
 The project uses JUnit 5 and Mockito for unit and integration testing.
@@ -406,8 +416,9 @@ The system is designed to support the following evaluation scenario:
 - Zero duplicate order assignments.
 - Zero rider capacity violations.
 
----
+<br>
 
+<a name="deployment"></a>
 ## 🚀 Deployment
 
 The application can be deployed using platforms such as:
@@ -426,8 +437,9 @@ Required deployment services:
 
 Configure all environment variables and verify that the application is accessible before submitting the project.
 
----
+<br>
 
+<a name="project-structure"></a>
 ## 📂 Project Structure
 
 ```text
