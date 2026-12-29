@@ -15,9 +15,10 @@ logs/
 
 # Ignore Secrets & Env Files
 .env
-!application-prod.yml
+!application.yaml
+!application-prod.yaml
 !wait-for.sh
-application-*.yml
+application-*.yaml
 application-*.properties
 
 # Ignore OS Junk

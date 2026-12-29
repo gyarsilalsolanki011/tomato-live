@@ -21,6 +21,12 @@ spring:
       url: ${REDIS_URL}
       timeout: 60000ms
 
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
 #Jwt Configuration
 jwt:
   secret:
@@ -32,3 +38,10 @@ jwt:
 rider:
   location:
     online-timeout-seconds: 60
+
+# Render Keep-Alive Configuration
+render:
+  keep-alive:
+    url: ${RENDER_SERVICE_URL}
+    interval-ms: 600000
+    initial-delay-ms: 60000
