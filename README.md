@@ -320,7 +320,7 @@ tomato-live/
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/tomato-live-backend.git
+git clone https://github.com/gyarsilalsolanki011/tomato-live.git
 
 cd tomato-live-backend
 ```
