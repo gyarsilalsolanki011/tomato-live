@@ -4,7 +4,7 @@ A real-time food delivery backend application built using **Java, Spring Boot, M
 
 The system is designed to efficiently manage high-volume food delivery operations while ensuring reliable order assignment, rider capacity management, and concurrent request handling.
 
-[![Visit Tomato Live](https://img.shields.io/badge/Visit-TomatoLive-E23744?style=for-the-badge&logo=tomato&logoColor=white)](https://tomatolive-0kz3.onrender.com/swagger-ui/index.html)
+[![Visit Tomato Live](https://img.shields.io/badge/Visit-TomatoLive-E23744?style=for-the-badge&logo=tomato&logoColor=white)](https://tomato-live-app-latest.onrender.com/swagger-ui/index.html)
 
 <br>
 
@@ -150,8 +150,8 @@ Base Path: `/api/payments`
 
 Interactive API documentation is available through Swagger UI.
 
-- Swagger UI: [`/swagger-ui/index.html'](https://tomatolive-0kz3.onrender.com/swagger-ui/index.html)
-- OpenAPI Specification: [`/v3/api-docs'](https://tomatolive-0kz3.onrender.com/v3/api-docs)
+- Swagger UI: [`/swagger-ui/index.html'](https://tomato-live-app-latest.onrender.com/swagger-ui/index.html)
+- OpenAPI Specification: [`/v3/api-docs'](https://tomato-live-app-latest.onrender.com/v3/api-docs)
 
 <br>
 
