@@ -11,9 +11,9 @@ spring:
 
   #JPA Configuration
   jpa:
-    open-in-view: false
     hibernate:
       ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
 
   # Redis Configuration
   data:
@@ -21,6 +21,7 @@ spring:
       url: ${REDIS_URL}
       timeout: 60000ms
 
+# SpringDoc Configuration
 springdoc:
   api-docs:
     enabled: false
@@ -38,10 +39,3 @@ jwt:
 rider:
   location:
     online-timeout-seconds: 60
-
-# Render Keep-Alive Configuration
-render:
-  keep-alive:
-    url: ${RENDER_SERVICE_URL}
-    interval-ms: 600000
-    initial-delay-ms: 60000
