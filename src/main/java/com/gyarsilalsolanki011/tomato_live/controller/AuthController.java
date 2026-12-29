@@ -19,7 +19,7 @@ public class AuthController {
 
     @GetMapping("/health")
     public ResponseEntity<String> healthCheck() {
-        return ResponseEntity.ok("App is running");
+        return ResponseEntity.ok("Tomato Live is running");
     }
 
     // Register User
